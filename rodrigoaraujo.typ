@@ -21,75 +21,6 @@
   github-username: github,
 )
 
-#custom-title("Education")[
-  #education-heading(
-    "Master's",
-    "Computer Science",
-    "University of Porto (FCUP)",
-    datetime(year: 2025, month: 9, day: 11),
-    "Present",
-    degree-url: "https://sigarra.up.pt/fcup/pt/cur_geral.cur_view?pv_ano_lectivo=2025&pv_curso_id=876&pv_origem=CAND",
-    institution-url: "https://www.up.pt/fcup/en/",
-  )[]
-  #education-heading(
-    "Bachelor's",
-    "Computer Science and Engineering",
-    "University of Porto (FEUP)",
-    datetime(year: 2022, month: 9, day: 11),
-    datetime(year: 2025, month: 7, day: 11),
-    degree-url: "https://sigarra.up.pt/feup/pt/cur_geral.cur_view?pv_curso_id=22841",
-    institution-url: "https://www.up.pt/feup/en/",
-  )[]
-]
-
-#custom-title("Experience")[
-
-  /* Work */
-
-  //   #work-heading(
-  //     "Euronext",
-  //     "AI DevOps Trainee",
-  //     "",
-  //     datetime(year: 2026, month: 11, day: 16),
-  //     "Present",
-  //     inline: true,
-  //   )[
-  //     - Building *AI agents* that autonomously perform DevOps tasks, integrated via *REST APIs and MCP servers*.
-  //     - Maintaining *pipelines and platform infrastructure* serving company-wide data products and AI workloads.
-  //     - Monitoring, testing and troubleshooting *AI solutions in production*.
-  //   ]
-
-  /* Startup */
-
-  #work-heading(
-    "Murph",
-    "Co-founder & Lead Engineer",
-    "Rust, gitoxide, gRPC, Ed25519, IPLD",
-    datetime(year: 2026, month: 7, day: 5),
-    "Present",
-    inline: true,
-  )[
-    - Co-founded a *3-person startup* (pre-launch) and wrote most of the codebase.
-    - Built a platform where *AI agents and humans* ship changes together, merging version control, tasks and CI.
-    - Encoded the merge pipeline as *Rust typestates*, so no change reaches main without verification and review.
-    - Designed *Ed25519-signed approvals*, tiered authority for agents and humans and a tamper-evident history.
-    - Built a Git layer with *compare-and-swap* ref updates, so agents and verification run in parallel worktrees.
-    - Implemented *crash-safe persistence* that recovers state from Git via atomic checkpoints.
-    - Served reads through a *byte-weighted LRU cache* of content-addressed Git objects, needing no invalidation.
-  ]
-
-  // Before you start (Nov 16), set the role to "Incoming AI DevOps Trainee".
-  // Add bullets only for work you have actually done there.
-  #work-heading(
-    link("https://www.euronext.com/")[Euronext],
-    "AI DevOps Trainee",
-    "Group Data Delivery",
-    datetime(year: 2026, month: 11, day: 16),
-    "Present",
-    inline: true,
-  )[]
-]
-
 #custom-title("Research")[
   #work-heading(
     "CaST (Cryptographically-aware Session Types)",
@@ -101,11 +32,45 @@
   )[
     - Extending session types to track *cryptographic resource usage*, rejecting protocol misuse at compile-time.
     - Formalizing the extension with a *soundness proof* and integrating it into the FreeST compiler (Haskell).
-    - Built a *Kademlia DHT in FreeST* and a syntax highlighting extension for the Zed editor.
+    // - Built a *Kademlia DHT in FreeST* and a syntax highlighting extension for the Zed editor.
+  ]
+]
+
+#custom-title("Experience")[
+
+  /* Work */
+
+  #work-heading(
+    "Euronext",
+    "AI DevOps Trainee",
+    "",
+    datetime(year: 2026, month: 11, day: 16),
+    "Present",
+    inline: true,
+  )[
+    - Building *AI agents* that autonomously perform DevOps tasks, integrated via *REST APIs and MCP servers*.
+    - Maintaining *pipelines and platform infrastructure* serving company-wide data products and AI workloads.
+    // - Monitoring, testing and troubleshooting *AI solutions in production*.
   ]
 ]
 
 #custom-title("Projects")[
+
+  /* Startup */
+
+  #project-heading(
+    "Murph",
+    course: "Pre-Launch Startup, Co-founder & Lead Engineer",
+    stack: "Rust, gitoxide, gRPC, Ed25519, IPLD",
+  )[
+    // - Co-founded a *3-person startup* and wrote most of the codebase as lead engineer and architect.
+    - Built a platform merging *version control, project management and CI*, used through a VSCode extension.
+    - Used *typestate* so a change can only reach main after passing verification and human review.
+    - Designed *signed approvals*, tiered authority for agents and humans and a tamper-evident history.
+    - Built a Git layer with *compare-and-swap* writes, so agents and verification run in parallel worktrees.
+    - Implemented *crash-safe persistence* from Git with an atomic checkpoint, caching only what is needed.
+    - Built a *rollback witness* on *Cloudflare Durable Objects*, so a restored or forked host gets refused.
+  ]
 
   /* Blockchain */
 
@@ -116,8 +81,8 @@
     grade: "19/20",
     stack: "Rust, Tokio, libp2p",
   )[
-    - Surveyed Bitcoin, Ethereum, Solana and *churn and attack research* to guide network and consensus design.
-    - Built a peer-to-peer overlay on a *Kademlia DHT* (as in Ethereum's discovery layer) for peer discovery.
+    - Researched Bitcoin, Ethereum and churn and attack mitigation literature to guide network and consensus design.
+    - Built a network overlay for peer discovery on top of *Kademlia* (Ethereum's discovery layer).
     - Designed a *Proof-of-Work blockchain* with BLAKE2b, Ed25519, Merkle trees and longest-chain consensus.
     - Created an auction client that uses the chain as a public ledger for recording and verifying bids.
     - Simulated bootstrap, honest and malicious nodes in Docker to study adversarial behaviour.
@@ -145,11 +110,22 @@
     grade: "19/20",
     stack: "C, miniaudio, Arduino, Raspberry Pi",
   )[
-    - Built a *real-time synthesizer* split across an Arduino controller, a Raspberry Pi engine and an Android client.
-    - Wrote a *lock-free audio engine* in C with atomics and ring buffers, applying control events every audio callback.
-    - Designed a *node-based processing chain* with polyphony, 4 waveforms, ADSR, LFO and low/high-pass filters.
-    - Sent controller state as *checksummed serial packets* and streamed PCM frames to Android over *UDP*.
+    - Built a synthesizer from an *Arduino controller*, a C audio engine on a *Raspberry Pi* and an Android app.
+    - Made the audio engine *lock-free* with atomics and ring buffers, so the controls apply in real time.
+    - Processed sound through a *node chain* of waves, ADSR, LFO and filters, with polyphony.
+    - Sent the controls over serial with a *checksum* and streamed the audio to Android over *UDP*.
   ]
+
+  /* Website */
+
+  // #project-heading(
+  //   "Personal Website",
+  //   project-url: "https://rodrigoaraujo.pt",
+  //   course: "Personal Project",
+  //   stack: "Rust, Dioxus, Cloudflare Tunnel",
+  // )[
+  //   - Self-hosted my *Dioxus* (Rust) website on a home server via *Cloudflare Tunnel*, with no inbound ports open.
+  // ]
 
   /* Language Implementation */
 
@@ -163,8 +139,8 @@
   //   - #link("https://github.com/rodrigoaraujo9/lambda-calculus")[*λ-calculus compiler*] in Haskell targeting *SECD-machine* instructions with strict evaluation.
   // ]
 
-  //   /* Databases */
-  //
+  /* Databases */
+
   //   #project-heading(
   //     "Portuguese Elections Data Platform",
   //     project-url: "https://github.com/rodrigoaraujo9/portuguese-elections",
@@ -225,6 +201,26 @@
   // TODO: missing hospital scheduler
 ]
 
+#custom-title("Education")[
+  #education-heading(
+    "Master's",
+    "Computer Science",
+    "University of Porto (FCUP)",
+    datetime(year: 2025, month: 9, day: 11),
+    "Present",
+    degree-url: "https://sigarra.up.pt/fcup/pt/cur_geral.cur_view?pv_ano_lectivo=2025&pv_curso_id=876&pv_origem=CAND",
+    institution-url: "https://www.up.pt/fcup/en/",
+  )[]
+  #education-heading(
+    "Bachelor's",
+    "Computer Science and Engineering",
+    "University of Porto (FEUP)",
+    datetime(year: 2022, month: 9, day: 11),
+    datetime(year: 2025, month: 7, day: 11),
+    degree-url: "https://sigarra.up.pt/feup/pt/cur_geral.cur_view?pv_curso_id=22841",
+    institution-url: "https://www.up.pt/feup/en/",
+  )[]
+]
 
 #custom-title("Achievements and Awards")[
   #certification-heading(
@@ -255,7 +251,6 @@
   //   stack: ("Canguru Matemático sem Fronteiras", "https://canguru.mat.uc.pt/"),
   // )[]
 ]
-
 
 #custom-title("Technical Skills")[
   #skills()[

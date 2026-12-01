@@ -21,6 +21,27 @@
   github-username: github,
 )
 
+#custom-title("Education")[
+  #education-heading(
+    "Master's",
+    "Computer Science",
+    "University of Porto (FCUP)",
+    datetime(year: 2025, month: 9, day: 11),
+    "Present",
+    degree-url: "https://sigarra.up.pt/fcup/pt/cur_geral.cur_view?pv_ano_lectivo=2025&pv_curso_id=876&pv_origem=CAND",
+    institution-url: "https://www.up.pt/fcup/en/",
+  )[]
+  #education-heading(
+    "Bachelor's",
+    "Computer Science and Engineering",
+    "University of Porto (FEUP)",
+    datetime(year: 2022, month: 9, day: 11),
+    datetime(year: 2025, month: 7, day: 11),
+    degree-url: "https://sigarra.up.pt/feup/pt/cur_geral.cur_view?pv_curso_id=22841",
+    institution-url: "https://www.up.pt/feup/en/",
+  )[]
+]
+
 #custom-title("Research")[
   #work-heading(
     "CaST (Cryptographically-aware Session Types)",
@@ -36,40 +57,23 @@
   ]
 ]
 
-#custom-title("Experience")[
-
-  /* Work */
-
-  #work-heading(
-    "Euronext",
-    "AI DevOps Trainee",
-    "",
-    datetime(year: 2026, month: 11, day: 16),
-    "Present",
-    inline: true,
-  )[
-    - Building *AI agents* that autonomously perform DevOps tasks, integrated via *REST APIs and MCP servers*.
-    - Maintaining *pipelines and platform infrastructure* serving company-wide data products and AI workloads.
-    // - Monitoring, testing and troubleshooting *AI solutions in production*.
-  ]
-]
-
 #custom-title("Projects")[
 
   /* Startup */
 
   #project-heading(
     "Murph",
+    project-url: "https://murph.build",
     course: "Pre-Launch Startup, Co-founder & Lead Engineer",
     stack: "Rust, gitoxide, gRPC, Ed25519, IPLD",
   )[
     // - Co-founded a *3-person startup* and wrote most of the codebase as lead engineer and architect.
-    - Built a platform merging *version control, project management and CI*, used through a VSCode extension.
+    - Built a *version control, project management and CI* platform with real-time updates in VSCode.
     - Used *typestate* so a change can only reach main after passing verification and human review.
     - Designed *signed approvals*, tiered authority for agents and humans and a tamper-evident history.
     - Built a Git layer with *compare-and-swap* writes, so agents and verification run in parallel worktrees.
-    - Implemented *crash-safe persistence* from Git with an atomic checkpoint, caching only what is needed.
-    - Built a *rollback witness* on *Cloudflare Durable Objects*, so a restored or forked host gets refused.
+    - Made persistence *crash-safe* with Git history and an atomic checkpoint, keeping only active state in memory.
+    - Built an *external witness* that blocks servers from continuing with outdated or conflicting project history.
   ]
 
   /* Blockchain */
@@ -124,7 +128,7 @@
   //   course: "Personal Project",
   //   stack: "Rust, Dioxus, Cloudflare Tunnel",
   // )[
-  //   - Self-hosted my *Dioxus* (Rust) website on a home server via *Cloudflare Tunnel*, with no inbound ports open.
+  //   - Self-hosted my *Dioxus* (Rust) website on a home server with no inbound ports open.
   // ]
 
   /* Language Implementation */
@@ -201,25 +205,22 @@
   // TODO: missing hospital scheduler
 ]
 
-#custom-title("Education")[
-  #education-heading(
-    "Master's",
-    "Computer Science",
-    "University of Porto (FCUP)",
-    datetime(year: 2025, month: 9, day: 11),
+#custom-title("Experience")[
+
+  /* Work */
+
+  #work-heading(
+    "Euronext",
+    "AI DevOps Trainee",
+    "",
+    datetime(year: 2026, month: 11, day: 16),
     "Present",
-    degree-url: "https://sigarra.up.pt/fcup/pt/cur_geral.cur_view?pv_ano_lectivo=2025&pv_curso_id=876&pv_origem=CAND",
-    institution-url: "https://www.up.pt/fcup/en/",
-  )[]
-  #education-heading(
-    "Bachelor's",
-    "Computer Science and Engineering",
-    "University of Porto (FEUP)",
-    datetime(year: 2022, month: 9, day: 11),
-    datetime(year: 2025, month: 7, day: 11),
-    degree-url: "https://sigarra.up.pt/feup/pt/cur_geral.cur_view?pv_curso_id=22841",
-    institution-url: "https://www.up.pt/feup/en/",
-  )[]
+    inline: true,
+  )[
+    - Building *AI agents* that autonomously perform DevOps tasks, integrated via *REST APIs and MCP servers*.
+    - Maintaining *pipelines and platform infrastructure* serving company-wide data products and AI workloads.
+    // - Monitoring, testing and troubleshooting *AI solutions in production*.
+  ]
 ]
 
 #custom-title("Achievements and Awards")[

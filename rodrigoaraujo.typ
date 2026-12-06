@@ -10,6 +10,7 @@
 #show: resume.with(
   top-margin: 0.45in,
   font: "New Computer Modern",
+  font-size: 10.3pt,
   personal-info-font-size: 9.2pt,
   author-position: center,
   personal-info-position: center,
@@ -52,7 +53,8 @@
     inline: true,
   )[
     - Extending session types to track *cryptographic resource usage*, rejecting protocol misuse at compile-time.
-    - Formalizing the extension with a *soundness proof* and integrating it into the FreeST compiler (Haskell).
+    - Formalizing the extension with a *soundness proof* and integrating it into the #link("https://freest-lang.github.io/")[FreeST] #link("https://github.com/freest-lang")[compiler] (Haskell).
+    - Researching applications in threshold cryptography and hash-based signatures.
     // - Built a *Kademlia DHT in FreeST* and a syntax highlighting extension for the Zed editor.
   ]
 ]
@@ -64,16 +66,16 @@
   #project-heading(
     "Murph",
     project-url: "https://murph.build",
-    course: "Pre-Launch Startup, Co-founder & Lead Engineer",
-    stack: "Rust, gitoxide, gRPC, Ed25519, IPLD",
+    course: "Co-founder & Lead",
+    stack: "Rust, TypeScript, Astro, gRPC, IPLD, DAG-CBOR",
   )[
     // - Co-founded a *3-person startup* and wrote most of the codebase as lead engineer and architect.
-    - Built a *version control, project management and CI* platform with real-time updates in VSCode.
-    - Used *typestate* so a change can only reach main after passing verification and human review.
-    - Designed *signed approvals*, tiered authority for agents and humans and a tamper-evident history.
-    - Built a Git layer with *compare-and-swap* writes, so agents and verification run in parallel worktrees.
-    - Made persistence *crash-safe* with Git history and an atomic checkpoint, keeping only active state in memory.
-    - Built an *external witness* that blocks servers from continuing with outdated or conflicting project history.
+    - Built a version control, project management and CI platform with real-time updates in VSCode.
+    - Used typestate so a change can only reach main after passing verification and human review.
+    - Designed signed approvals, tiered authority for agents and humans and a tamper-evident history.
+    - Built a Git layer with compare-and-swap writes, so agents and verification run in parallel worktrees.
+    - Made persistence crash-safe with Git history and an atomic checkpoint, keeping only active state in memory.
+    - Built an external witness that blocks servers from continuing with outdated or conflicting project history.
   ]
 
   /* Blockchain */
@@ -107,18 +109,18 @@
 
   /* Embedded Systems */
 
-  #project-heading(
-    "Real-Time Distributed Synthesizer",
-    project-url: "https://github.com/rodrigoaraujo9/synth-c",
-    course: "Embedded Systems",
-    grade: "19/20",
-    stack: "C, miniaudio, Arduino, Raspberry Pi",
-  )[
-    - Built a synthesizer from an *Arduino controller*, a C audio engine on a *Raspberry Pi* and an Android app.
-    - Made the audio engine *lock-free* with atomics and ring buffers, so the controls apply in real time.
-    - Processed sound through a *node chain* of waves, ADSR, LFO and filters, with polyphony.
-    - Sent the controls over serial with a *checksum* and streamed the audio to Android over *UDP*.
-  ]
+  // #project-heading(
+  //   "Real-Time Distributed Synthesizer",
+  //   project-url: "https://github.com/rodrigoaraujo9/synth-c",
+  //   course: "Embedded Systems",
+  //   grade: "19/20",
+  //   stack: "C, miniaudio, Arduino, Raspberry Pi",
+  // )[
+  //   - Built a synthesizer from an *Arduino controller*, a C audio engine on a *Raspberry Pi* and an Android app.
+  //   - Made the audio engine *lock-free* with atomics and ring buffers, so the controls apply in real time.
+  //   - Processed sound through a *node chain* of waves, ADSR, LFO and filters, with polyphony.
+  //   - Sent the controls over serial with a *checksum* and streamed the audio to Android over *UDP*.
+  // ]
 
   /* Website */
 
@@ -133,15 +135,16 @@
 
   /* Language Implementation */
 
-  // #project-heading(
-  //   "Language Implementation",
-  //   course: "Implementation of Programming Languages",
-  //   grade: "18/20",
-  //   stack: "C, Haskell",
-  // )[
-  //   - #link("https://github.com/rodrigoaraujo9/garbage-collector")[*Garbage collectors*] in C for binary trees: mark-and-sweep, mark-and-compact and copying.
-  //   - #link("https://github.com/rodrigoaraujo9/lambda-calculus")[*λ-calculus compiler*] in Haskell targeting *SECD-machine* instructions with strict evaluation.
-  // ]
+  #project-heading(
+    "Language Implementation",
+    course: "Implementation of Programming Languages",
+    grade: "18/20",
+    stack: "C, Haskell",
+  )[
+    - #link("https://github.com/rodrigoaraujo9/garbage-collector")[*Garbage collectors*] in C for binary trees: mark-and-sweep, mark-and-compact and copying.
+    - #link("https://github.com/rodrigoaraujo9/lambda-calculus")[*λ-calculus interpreters*] in Haskell using substitution, closures and continuation-passing style.
+    - Built a lexer, parser and compilers to SECD instructions and Extended SKI for a G-Machine prototype.
+  ]
 
   /* Databases */
 
